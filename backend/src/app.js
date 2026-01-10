@@ -10,6 +10,18 @@ const userRoutes = require('./routes/userRoutes');
 const cronRoutes = require('./routes/cronRoutes');
 
 const app = express();
+const connectDB = require('./config/db');
+
+// Ensure DB is connected for every request (critical for serverless)
+app.use(async (req, res, next) => {
+    try {
+        await connectDB();
+        next();
+    } catch (err) {
+        console.error('Database connection failed in middleware:', err);
+        res.status(500).json({ message: 'Database Connection Error', error: err.message });
+    }
+});
 
 // Middlewares
 app.use(express.json()); // Parse JSON bodies
