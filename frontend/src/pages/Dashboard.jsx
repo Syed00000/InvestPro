@@ -318,18 +318,18 @@ const Dashboard = () => {
             </Dialog>
 
             {/* Header Section */}
-            <div className="flex flex-col md:flex-row gap-4 items-start justify-between">
+            <div className="flex flex-col md:flex-row gap-4 items-start md:items-center justify-between">
                 <div>
-                    <h1 className="text-3xl font-bold tracking-tight text-white">Investment Dashboard</h1>
-                    <p className="text-slate-400 mt-1">Track your portfolio, ROI, and referral network.</p>
+                    <h1 className="text-2xl md:text-3xl font-bold tracking-tight text-white">Investment Dashboard</h1>
+                    <p className="text-sm md:text-base text-slate-400 mt-1">Track your portfolio, ROI, and referral network.</p>
                 </div>
-                <Button onClick={() => setIsDepositOpen(true)} className="bg-blue-600 hover:bg-blue-500 shadow-lg shadow-blue-500/25">
+                <Button onClick={() => setIsDepositOpen(true)} className="w-full md:w-auto bg-blue-600 hover:bg-blue-500 shadow-lg shadow-blue-500/25">
                     <DollarSign className="mr-2 h-4 w-4" /> Add Funds
                 </Button>
             </div>
 
             {/* Stats Grid - Total Investments */}
-            <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-5">
+            <div className="grid gap-4 grid-cols-1 sm:grid-cols-2 lg:grid-cols-5">
                 {[
                     { title: "Total Balance", value: stats?.balance, icon: Wallet, color: "text-blue-400", sub: "Available to invest" },
                     { title: "Total Invested", value: stats?.totalInvested, icon: Activity, color: "text-emerald-400", sub: `${stats?.activeInvestmentsCount || 0} active plans` },
@@ -342,20 +342,20 @@ const Dashboard = () => {
                             <CardTitle className="text-sm font-medium text-slate-400">
                                 {item.title}
                             </CardTitle>
-                            <item.icon className={cn("h-4 w-4", item.color)} />
+                            <item.icon className={cn("h-4 w-4 shrink-0", item.color)} />
                         </CardHeader>
                         <CardContent>
-                            <div className="text-2xl font-bold text-white">${item.value?.toFixed(2) || '0.00'}</div>
-                            <p className="text-xs text-slate-500 mt-1">{item.sub}</p>
+                            <div className="text-2xl font-bold text-white break-words">${item.value?.toFixed(2) || '0.00'}</div>
+                            <p className="text-xs text-slate-500 mt-1 truncate">{item.sub}</p>
                         </CardContent>
                     </Card>
                 ))}
             </div>
 
-            <div className="grid gap-6 md:grid-cols-7">
+            <div className="grid gap-6 grid-cols-1 lg:grid-cols-7">
 
                 {/* Investment Form */}
-                <Card className="col-span-7 lg:col-span-3 bg-slate-900/50 border-slate-800 text-slate-100 shadow-xl">
+                <Card className="col-span-1 lg:col-span-3 bg-slate-900/50 border-slate-800 text-slate-100 shadow-xl">
                     <CardHeader>
                         <CardTitle className="text-xl">Create Investment</CardTitle>
                         <CardDescription className="text-slate-400">Choose a plan and start earning daily ROI.</CardDescription>
@@ -364,7 +364,7 @@ const Dashboard = () => {
                         <form onSubmit={handleInvest} className="space-y-5">
                             <div className="space-y-3">
                                 <Label className="text-slate-300 text-sm font-medium">Investment Plan</Label>
-                                <div className="grid grid-cols-3 gap-3">
+                                <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                                     {[
                                         { name: 'Basic', roi: '1.0%', days: 30 },
                                         { name: 'Standard', roi: '1.5%', days: 60 },
@@ -399,7 +399,7 @@ const Dashboard = () => {
                                     <Input
                                         type="number"
                                         placeholder="Minimum $50"
-                                        className="pl-10 h-12 bg-slate-950 border-slate-700 text-white placeholder:text-slate-600 focus-visible:ring-blue-500 text-lg"
+                                        className="pl-10 h-12 bg-slate-950 border-slate-700 text-white placeholder:text-slate-600 focus-visible:ring-blue-500 text-lg w-full"
                                         value={investAmount}
                                         onChange={(e) => setInvestAmount(e.target.value)}
                                         required
@@ -423,13 +423,13 @@ const Dashboard = () => {
                 </Card>
 
                 {/* Daily ROI Chart */}
-                <Card className="col-span-7 lg:col-span-4 bg-slate-900/50 border-slate-800 shadow-xl">
+                <Card className="col-span-1 lg:col-span-4 bg-slate-900/50 border-slate-800 shadow-xl">
                     <CardHeader>
                         <CardTitle className="text-white">Daily ROI Analytics</CardTitle>
                         <CardDescription className="text-slate-400">Your daily return on investment over time.</CardDescription>
                     </CardHeader>
                     <CardContent>
-                        <div className="h-[300px] w-full">
+                        <div className="h-[250px] md:h-[300px] w-full">
                             <ResponsiveContainer width="100%" height="100%">
                                 <AreaChart data={displayChartData}>
                                     <defs>
@@ -472,7 +472,7 @@ const Dashboard = () => {
             </div>
 
             {/* Level Income & Active Investments */}
-            <div className="grid gap-6 md:grid-cols-2">
+            <div className="grid gap-6 grid-cols-1 lg:grid-cols-2">
                 {/* Level Income Breakdown */}
                 <Card className="bg-slate-900/50 border-slate-800 shadow-xl">
                     <CardHeader>
@@ -481,8 +481,8 @@ const Dashboard = () => {
                     </CardHeader>
                     <CardContent>
                         {levelChartData.length > 0 ? (
-                            <div className="flex items-center justify-between">
-                                <div className="h-[200px] w-[200px]">
+                            <div className="flex flex-col sm:flex-row items-center justify-between gap-6">
+                                <div className="h-[200px] w-[200px] shrink-0">
                                     <ResponsiveContainer width="100%" height="100%">
                                         <PieChart>
                                             <Pie
@@ -504,11 +504,11 @@ const Dashboard = () => {
                                         </PieChart>
                                     </ResponsiveContainer>
                                 </div>
-                                <div className="flex-1 space-y-3 ml-6">
+                                <div className="flex-1 w-full space-y-3">
                                     {levelIncome.map((item, idx) => (
                                         <div key={idx} className="flex items-center justify-between p-2 rounded-lg bg-slate-950/50">
                                             <div className="flex items-center gap-2">
-                                                <div className="h-3 w-3 rounded-full" style={{ backgroundColor: COLORS[idx % COLORS.length] }} />
+                                                <div className="h-3 w-3 rounded-full shrink-0" style={{ backgroundColor: COLORS[idx % COLORS.length] }} />
                                                 <span className="text-sm text-slate-300">Level {item._id}</span>
                                             </div>
                                             <span className="text-sm font-bold text-white">${item.total.toFixed(2)}</span>
@@ -529,29 +529,29 @@ const Dashboard = () => {
                         <CardDescription className="text-slate-400">View and manage your investment portfolio.</CardDescription>
                     </CardHeader>
                     <CardContent>
-                        <div className="space-y-3 max-h-[240px] overflow-y-auto scrollbar-thin scrollbar-thumb-slate-700 scrollbar-track-transparent">
+                        <div className="space-y-3 max-h-[300px] overflow-y-auto scrollbar-thin scrollbar-thumb-slate-700 scrollbar-track-transparent pr-1">
                             {investments.length === 0 && <p className="text-sm text-slate-500 py-4 text-center">No investments yet</p>}
                             {investments.map((inv) => (
-                                <div key={inv._id} className="flex items-center justify-between p-3 rounded-lg border border-slate-800 bg-slate-950/30 hover:bg-slate-800/30 transition-colors group">
-                                    <div className="flex items-center gap-3 flex-1">
-                                        <div className="h-10 w-10 rounded-full bg-emerald-500/10 flex items-center justify-center text-emerald-400">
+                                <div key={inv._id} className="flex flex-col sm:flex-row sm:items-center justify-between p-3 rounded-lg border border-slate-800 bg-slate-950/30 hover:bg-slate-800/30 transition-colors group gap-3">
+                                    <div className="flex items-center gap-3 flex-1 overflow-hidden">
+                                        <div className="h-10 w-10 rounded-full bg-emerald-500/10 flex items-center justify-center text-emerald-400 shrink-0">
                                             <ArrowUpRight className="h-5 w-5" />
                                         </div>
-                                        <div className="space-y-1">
-                                            <p className="text-sm font-medium text-white leading-none">{inv.plan} Plan</p>
-                                            <p className="text-xs text-slate-400">
+                                        <div className="space-y-1 min-w-0">
+                                            <p className="text-sm font-medium text-white leading-none truncate">{inv.plan} Plan</p>
+                                            <p className="text-xs text-slate-400 truncate">
                                                 ${inv.amount.toFixed(2)} • {new Date(inv.endDate).toLocaleDateString()}
                                             </p>
                                         </div>
                                     </div>
-                                    <div className="flex items-center gap-2">
+                                    <div className="flex items-center justify-between sm:justify-end gap-2 w-full sm:w-auto mt-2 sm:mt-0">
                                         <div className={cn(
                                             "text-xs capitalize px-2 py-1 rounded-full",
                                             inv.status === 'active' ? "bg-emerald-500/10 text-emerald-400" : "bg-slate-700 text-slate-400"
                                         )}>
                                             {inv.status}
                                         </div>
-                                        <div className="flex gap-1 opacity-0 group-hover:opacity-100 transition-opacity">
+                                        <div className="flex gap-1 sm:opacity-0 group-hover:opacity-100 transition-opacity">
                                             <button
                                                 onClick={() => handleView(inv)}
                                                 className="p-1.5 rounded-lg bg-blue-500/10 text-blue-400 hover:bg-blue-500/20 transition-colors"
@@ -576,13 +576,13 @@ const Dashboard = () => {
             </div>
 
             {/* Referral Tree (Nested) */}
-            <Card className="bg-slate-900/50 border-slate-800 shadow-xl">
+            <Card className="bg-slate-900/50 border-slate-800 shadow-xl overflow-hidden">
                 <CardHeader>
                     <CardTitle className="text-white">Referral Network Tree (Nested)</CardTitle>
-                    <CardDescription className="text-slate-400">Your multi-level referral structure - click to expand levels.</CardDescription>
+                    <CardDescription className="text-slate-400">Your multi-level referral structure.</CardDescription>
                 </CardHeader>
-                <CardContent>
-                    <div className="space-y-2 max-h-[500px] overflow-y-auto scrollbar-thin scrollbar-thumb-slate-700 scrollbar-track-transparent">
+                <CardContent className="overflow-x-auto">
+                    <div className="space-y-2 max-h-[500px] min-w-[300px] overflow-y-auto scrollbar-thin scrollbar-thumb-slate-700 scrollbar-track-transparent pr-1">
                         {referralTree.length === 0 ? (
                             <div className="text-center py-8">
                                 <Users className="h-12 w-12 text-slate-700 mx-auto mb-3" />
