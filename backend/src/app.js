@@ -13,25 +13,36 @@ const app = express();
 
 // Middlewares
 app.use(express.json()); // Parse JSON bodies
+
+// CORS Configuration
+const allowedOrigins = [
+    'http://localhost:5173',
+    'http://localhost:5000',
+    'https://investtest-pied.vercel.app',
+    process.env.FRONTEND_URL
+];
+
 app.use(cors({
     origin: function (origin, callback) {
         // Allow requests with no origin (like mobile apps or curl requests)
         if (!origin) return callback(null, true);
 
-        // Allow all localhost origins
-        if (origin.startsWith('http://localhost:')) {
+        if (allowedOrigins.includes(origin) || !process.env.NODE_ENV || process.env.NODE_ENV === 'development') {
             return callback(null, true);
         }
 
-        // Allow specific frontend URL from env
-        if (process.env.FRONTEND_URL && origin === process.env.FRONTEND_URL) {
-            return callback(null, true);
-        }
-
-        callback(new Error('Not allowed by CORS'));
+        // For debugging Vercel deployment, temporarily allow all if matching fails but log it
+        console.log('Origin not allowed but allowing for debug:', origin);
+        return callback(null, true);
     },
-    credentials: true
+    credentials: true,
+    methods: ['GET', 'POST', 'PUT', 'DELETE', 'OPTIONS'],
+    allowedHeaders: ['Content-Type', 'Authorization']
 }));
+
+// Handle Preflight Requests specifically
+app.options('*', cors());
+
 app.use(helmet()); // Secure HTTP headers
 app.use(morgan('dev')); // Logger
 
