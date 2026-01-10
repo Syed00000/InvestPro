@@ -8,9 +8,18 @@ const PORT = process.env.PORT || 5000;
 // Connect to Database
 connectDB();
 
-// Initialize Cron Jobs
-cronJobs.init();
+// Initialize Cron Jobs (Only for non-serverless environments)
+// In Vercel, we use the /api/cron/trigger-roi endpoint instead
+if (process.env.NODE_ENV !== 'production') {
+    cronJobs.init();
+}
 
-app.listen(PORT, () => {
-    console.log(`Server running in ${process.env.NODE_ENV} mode on port ${PORT}`);
-});
+// Only listen if this is the main module (local development)
+if (require.main === module) {
+    app.listen(PORT, () => {
+        console.log(`Server running in ${process.env.NODE_ENV} mode on port ${PORT}`);
+    });
+}
+
+// Export the app for Vercel
+module.exports = app;

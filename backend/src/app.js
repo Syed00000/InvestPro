@@ -7,6 +7,7 @@ const helmet = require('helmet');
 const authRoutes = require('./routes/authRoutes');
 const investmentRoutes = require('./routes/investmentRoutes');
 const userRoutes = require('./routes/userRoutes');
+const cronRoutes = require('./routes/cronRoutes');
 
 const app = express();
 
@@ -38,6 +39,7 @@ app.use(morgan('dev')); // Logger
 app.use('/api/auth', authRoutes);
 app.use('/api/investments', investmentRoutes);
 app.use('/api/user', userRoutes);
+app.use('/api/cron', cronRoutes);
 
 // Basic Health Check Route
 app.get('/', (req, res) => {
