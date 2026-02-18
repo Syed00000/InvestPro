@@ -1,6 +1,6 @@
 # InvestPro - MERN Investment Platform
 
-A full-stack investment and referral platform built with the MERN stack (MongoDB, Express, React, Node.js).
+A full-stack investment and referral platform built with the MERN stack (MongoDB, Express, React, Node.js)..
 
 ## 🚀 Features
 
